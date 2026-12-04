@@ -4,7 +4,6 @@ import { Navigation } from "@/components/portfolio/navigation"
 import { HeroSection } from "@/components/portfolio/hero-section"
 import { AboutSection } from "@/components/portfolio/about-section"
 import { TechMarquee } from "@/components/portfolio/tech-marquee"
-import { CursorFollower } from "@/components/portfolio/cursor-follower"
 import dynamic from "next/dynamic"
 import { Footer } from "@/components/portfolio/footer"
 
@@ -22,7 +21,6 @@ const ContactSection = dynamic(() =>
 export default function PortfolioPage() {
   return (
     <main className="relative">
-      <CursorFollower />
       <Navigation />
       <HeroSection />
       <TechMarquee />

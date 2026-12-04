@@ -192,13 +192,13 @@ const najehScreenshots = [
     },
     {
       url: '/images/thulathi-app/onboarding-2.webp',
-      title: isAr ? 'تابع التنفيذ والدفعات' : 'Follow execution and payments',
-      description: isAr ? 'متابعة مراحل المشروع والدفعات أولاً بأول من التطبيق.' : 'Follow project stages and payments step by step.',
+      title: isAr ? 'وقّع عقدك بكل وضوح' : 'Sign your contract clearly',
+      description: isAr ? 'راجع العقد وحمّله ووقّعه من هاتفك، وتابع حالته خطوة بخطوة حتى الاعتماد.' : 'Review, download and sign the contract from your phone, and follow its status until approval.',
     },
     {
       url: '/images/thulathi-app/onboarding-3.webp',
-      title: isAr ? 'وقّع عقدك من التطبيق' : 'Sign your contract in-app',
-      description: isAr ? 'توقيع العقود ورفع الإيصالات مباشرة بدون زيارات.' : 'Sign contracts and upload receipts directly, no office visits.',
+      title: isAr ? 'تابع مشروعك ودفعاتك' : 'Follow your project and payments',
+      description: isAr ? 'مراحل التنفيذ وصور الموقع والأقساط في مكان واحد، أولاً بأول.' : 'Execution stages, site photos and installments in one place, as they happen.',
     },
     {
       url: '/images/thulathi-app/home-new.webp',

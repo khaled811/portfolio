@@ -320,3 +320,9 @@
 }
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
+
+@keyframes step-run {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.animate-step-run { animation: step-run 5.4s linear both; }
