@@ -4,12 +4,15 @@ import React from "react"
 import { useEffect, useRef, useState } from "react"
 import { Mail, MapPin, Send, ArrowUpRight, Clock, CheckCircle, Phone, MessageCircle } from "lucide-react"
 import { useLanguage, CONTACT_INFO } from "@/lib/language-context"
+import { RevealWords } from "./reveal-words"
+import { Confetti } from "./confetti"
 
 export function ContactSection() {
   const [isVisible, setIsVisible] = useState(false)
   const [formState, setFormState] = useState({ name: "", email: "", message: "" })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [burst, setBurst] = useState(0)
   const sectionRef = useRef<HTMLDivElement>(null)
   const { t, language } = useLanguage()
 
@@ -38,6 +41,7 @@ export function ContactSection() {
     window.open(`https://wa.me/${CONTACT_INFO.whatsapp}?text=${message}`, "_blank")
     setIsSubmitting(false)
     setIsSubmitted(true)
+    setBurst((b) => b + 1)
     setFormState({ name: "", email: "", message: "" })
     setTimeout(() => setIsSubmitted(false), 3000)
   }
@@ -67,7 +71,7 @@ export function ContactSection() {
             {language === "ar" ? "تواصل" : "Contact"}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mt-4 mb-6 break-words">
-            {t("contact.title")}
+            <RevealWords text={t("contact.title")} />
           </h2>
           <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">{t("contact.subtitle")}</p>
         </div>
@@ -170,8 +174,9 @@ export function ContactSection() {
           >
             {isSubmitted ? (
               <div className="h-full flex flex-col items-center justify-center py-12 text-center">
-                <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mb-4">
+                <div className="relative w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mb-4">
                   <CheckCircle className="w-8 h-8 text-green-500" />
+                  <Confetti burst={burst} />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">
                   {language === "ar" ? "تم فتح واتساب!" : "WhatsApp Opened!"}
@@ -232,7 +237,8 @@ export function ContactSection() {
                     }
                   />
                 </div>
-                <button
+                <div className="relative w-full sm:w-auto">
+                  <button
                   type="submit"
                   disabled={isSubmitting}
                   className="w-full sm:w-auto px-8 py-4 bg-primary text-primary-foreground rounded-full font-medium flex items-center justify-center gap-2 hover:opacity-90 transition-all disabled:opacity-70 disabled:cursor-not-allowed"
@@ -249,6 +255,7 @@ export function ContactSection() {
                     </>
                   )}
                 </button>
+                </div>
               </div>
             )}
           </form>

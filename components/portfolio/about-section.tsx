@@ -12,6 +12,8 @@ import {
   Briefcase,
 } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
+import { RevealWords } from "./reveal-words"
+import { TiltCard } from "./tilt-card"
 
 export function AboutSection() {
   const [isVisible, setIsVisible] = useState(false)
@@ -96,7 +98,7 @@ export function AboutSection() {
             {t("about.title")}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mt-4 mb-8 break-words">
-            {t("about.subtitle")}
+            <RevealWords text={t("about.subtitle")} />
           </h2>
           <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             {t("about.description")}
@@ -109,7 +111,7 @@ export function AboutSection() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <div className="flex-1 glass rounded-2xl p-8">
+          <TiltCard className="flex-1 rounded-2xl"><div className="h-full glass rounded-2xl p-8">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                 <GraduationCap className="w-6 h-6 text-primary" />
@@ -119,8 +121,8 @@ export function AboutSection() {
                 <p className="text-muted-foreground">Class of 2025</p>
               </div>
             </div>
-          </div>
-          <div className="flex-1 glass rounded-2xl p-8">
+          </div></TiltCard>
+          <TiltCard className="flex-1 rounded-2xl"><div className="h-full glass rounded-2xl p-8">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                 <Briefcase className="w-6 h-6 text-primary" />
@@ -130,7 +132,7 @@ export function AboutSection() {
                 <p className="text-muted-foreground">{language === "ar" ? "بناء تطبيقات ومواقع إنتاجية" : "Building production apps & web systems"}</p>
               </div>
             </div>
-          </div>
+          </div></TiltCard>
         </div>
 
         {/* Quick Stats */}
@@ -140,14 +142,14 @@ export function AboutSection() {
           }`}
         >
           {stats.map((stat, index) => (
-            <div
+            <TiltCard key={stat.label} className="rounded-2xl"><div
               key={stat.label}
               className="glass rounded-2xl p-4 sm:p-6 text-center hover:scale-105 transition-transform duration-300"
               style={{ transitionDelay: `${200 + index * 100}ms` }}
             >
               <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</div>
               <div className="text-xs sm:text-sm text-muted-foreground">{stat.label}</div>
-            </div>
+            </div></TiltCard>
           ))}
         </div>
 
@@ -156,9 +158,9 @@ export function AboutSection() {
           <h3 className="text-xl sm:text-2xl font-semibold text-center mb-8 sm:mb-12">{language === "ar" ? "ما الذي أقدمه" : "What You Get"}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {whatIMakes.map((item, index) => (
-              <div
+              <TiltCard key={item.title} className="rounded-2xl"><div
                 key={item.title}
-                className={`group p-6 rounded-2xl glass hover:bg-secondary/30 transition-all duration-500 hover:-translate-y-2 ${
+                className={`group h-full p-6 rounded-2xl glass hover:bg-secondary/30 transition-all duration-500 hover:-translate-y-2 ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
                 }`}
                 style={{ transitionDelay: `${300 + index * 100}ms` }}
@@ -168,7 +170,7 @@ export function AboutSection() {
                 </div>
                 <h4 className="font-semibold text-lg mb-2">{item.title}</h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-              </div>
+              </div></TiltCard>
             ))}
           </div>
         </div>
@@ -192,10 +194,10 @@ export function AboutSection() {
               { name: "Firebase", desc: language === "ar" ? "قاعدة بيانات سحابية ومراقبة" : "Cloud database & auth" },
               { name: "Tailwind CSS", desc: language === "ar" ? "تصميم واجهات متجاوبة" : "Responsive UI design" },
             ].map((tech) => (
-              <div key={tech.name} className="glass rounded-xl p-4 text-center">
+              <TiltCard key={tech.name} className="rounded-xl"><div className="glass h-full rounded-xl p-4 text-center">
                 <p className="font-semibold">{tech.name}</p>
                 <p className="text-sm text-muted-foreground">{tech.desc}</p>
-              </div>
+              </div></TiltCard>
             ))}
           </div>
         </div>

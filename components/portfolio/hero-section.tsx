@@ -1,59 +1,86 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import { ArrowDown, Github, Linkedin } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import Image from "next/image"
+import { RotatingWords } from "./rotating-words"
 
 export function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
-  const { t, dir } = useLanguage()
+  const tiltRef = useRef<HTMLDivElement>(null)
+  const { t, language } = useLanguage()
 
+  // Spotlight + profile tilt follow the mouse by writing CSS variables directly
+  // (no React state, one update per frame, paused when the hero is off-screen).
   useEffect(() => {
+    const root = containerRef.current
+    if (!root) return
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let raf = 0
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current || raf) return
-      // throttle to one update per frame, and skip when hero is scrolled out of view
-      if (window.scrollY > window.innerHeight) return
+    let visible = true
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+    })
+    io.observe(root)
+
+    const onMove = (e: PointerEvent) => {
+      if (reduced || e.pointerType !== "mouse" || !visible || raf) return
       const { clientX, clientY } = e
       raf = requestAnimationFrame(() => {
         raf = 0
-        const { innerWidth, innerHeight } = window
-        setMousePos({
-          x: (clientX / innerWidth - 0.5) * 20,
-          y: (clientY / innerHeight - 0.5) * 20,
-        })
+        const r = root.getBoundingClientRect()
+        root.style.setProperty("--mx", `${clientX - r.left}px`)
+        root.style.setProperty("--my", `${clientY - r.top}px`)
+        const nx = (clientX / window.innerWidth - 0.5) * 20
+        const ny = (clientY / window.innerHeight - 0.5) * 20
+        if (tiltRef.current) {
+          tiltRef.current.style.transform = `perspective(1000px) rotateX(${ny * 0.5}deg) rotateY(${-nx * 0.5}deg)`
+        }
       })
     }
-    window.addEventListener("mousemove", handleMouseMove)
-    return () => window.removeEventListener("mousemove", handleMouseMove)
+    window.addEventListener("pointermove", onMove, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      io.disconnect()
+      window.removeEventListener("pointermove", onMove)
+    }
   }, [])
+
+  const titleWords =
+    language === "ar" ? ["تطبيقات", "مواقع", "أنظمة"] : ["Mobile Apps", "Web", "Systems & APIs"]
 
   return (
     <section
       ref={containerRef}
       className="relative min-h-screen flex items-center justify-center overflow-hidden noise"
+      style={{ "--mx": "50%", "--my": "38%" } as React.CSSProperties}
     >
-      {/* Animated background orbs */}
-      <div className="absolute inset-0 overflow-hidden">
+      {/* Dot grid + pointer spotlight (cheap gradients, no blur) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute w-96 h-96 rounded-full animate-pulse-glow will-change-transform bg-[radial-gradient(circle,color-mix(in_oklab,var(--primary)_28%,transparent)_0%,transparent_68%)]"
+          className="absolute inset-0 opacity-[0.16]"
           style={{
-            top: "20%",
-            left: dir === "rtl" ? "auto" : "20%",
-            right: dir === "rtl" ? "20%" : "auto",
-            transform: `translate(${mousePos.x * 2}px, ${mousePos.y * 2}px)`,
+            backgroundImage: "radial-gradient(circle, var(--foreground) 1px, transparent 1.4px)",
+            backgroundSize: "28px 28px",
+            maskImage: "radial-gradient(ellipse 75% 65% at 50% 40%, #000, transparent 80%)",
+            WebkitMaskImage: "radial-gradient(ellipse 75% 65% at 50% 40%, #000, transparent 80%)",
           }}
         />
         <div
-          className="absolute w-80 h-80 rounded-full animate-pulse-glow will-change-transform bg-[radial-gradient(circle,color-mix(in_oklab,var(--chart-2)_28%,transparent)_0%,transparent_68%)]"
+          className="absolute inset-0"
           style={{
-            bottom: "20%",
-            right: dir === "rtl" ? "auto" : "20%",
-            left: dir === "rtl" ? "20%" : "auto",
-            animationDelay: "1s",
-            transform: `translate(${-mousePos.x * 1.5}px, ${-mousePos.y * 1.5}px)`,
+            backgroundImage: "radial-gradient(circle, var(--primary) 1.3px, transparent 1.9px)",
+            backgroundSize: "28px 28px",
+            maskImage: "radial-gradient(340px circle at var(--mx) var(--my), #000 0%, transparent 70%)",
+            WebkitMaskImage: "radial-gradient(340px circle at var(--mx) var(--my), #000 0%, transparent 70%)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(540px circle at var(--mx) var(--my), color-mix(in oklab, var(--primary) 15%, transparent), transparent 65%)",
           }}
         />
         <div
@@ -70,11 +97,9 @@ export function HeroSection() {
         {/* AWESOME Profile Picture with Interactive Effects */}
         <div className="flex justify-center mb-8 sm:mb-10 md:mb-12 animate-slide-up group">
           <div 
+            ref={tiltRef}
             className="relative w-32 sm:w-40 md:w-48 h-32 sm:h-40 md:h-48"
-            style={{
-              transform: `perspective(1000px) rotateX(${mousePos.y * 0.5}deg) rotateY(${-mousePos.x * 0.5}deg)`,
-              transition: "transform 0.6s cubic-bezier(0.23, 1, 0.320, 1)",
-            }}
+            style={{ transition: "transform 0.6s cubic-bezier(0.23, 1, 0.320, 1)" }}
           >
             {/* Multiple animated rings */}
             <div className="absolute inset-0 rounded-full animate-rotate-slow border-2 border-transparent border-t-primary border-r-primary/50 blur-sm" 
@@ -161,7 +186,20 @@ export function HeroSection() {
           
           <div className="animate-slide-up" style={{ animationDelay: "0.1s" }}>
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-medium text-muted-foreground">
-              {t("hero.title")}
+              <span className="sr-only">{t("hero.title")}</span>
+              <span aria-hidden className="inline-flex flex-wrap items-baseline justify-center gap-x-[0.35em]">
+                {language === "ar" ? (
+                  <>
+                    <span>مطوّر</span>
+                    <RotatingWords words={titleWords} className="text-primary pb-1" />
+                  </>
+                ) : (
+                  <>
+                    <RotatingWords words={titleWords} className="text-primary pb-1" />
+                    <span>Developer</span>
+                  </>
+                )}
+              </span>
             </p>
           </div>
         </div>

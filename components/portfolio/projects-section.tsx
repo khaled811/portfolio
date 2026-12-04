@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { PhoneFan } from './phone-fan'
 import { ArrowUpRight, CheckCircle, WifiOff, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLanguage } from '@/lib/language-context'
+import { RevealWords } from './reveal-words'
 
 export function ProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -379,6 +380,70 @@ const najehScreenshots = [
     return () => observer.disconnect()
   }, [])
 
+  // ---- Scroll-pinned mode (large, tall screens only): scrolling switches the project ----
+  const outerRef = useRef<HTMLDivElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
+  const lastIdx = useRef(0)
+  const [pinned, setPinned] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px) and (min-height: 780px)')
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setPinned(mq.matches && !rm.matches)
+    update()
+    mq.addEventListener('change', update)
+    rm.addEventListener('change', update)
+    return () => {
+      mq.removeEventListener('change', update)
+      rm.removeEventListener('change', update)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!pinned) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const el = outerRef.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const total = r.height - window.innerHeight
+      if (total <= 0) return
+      const p = Math.min(1, Math.max(0, -r.top / total))
+      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`
+      const idx = Math.min(projects.length - 1, Math.floor(p * projects.length))
+      if (idx !== lastIdx.current) {
+        lastIdx.current = idx
+        setActiveIndex(idx)
+        setActiveScreenshot(0)
+      }
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pinned])
+
+  const selectProject = (index: number) => {
+    if (pinned && outerRef.current) {
+      const r = outerRef.current.getBoundingClientRect()
+      const total = r.height - window.innerHeight
+      const top = window.scrollY + r.top + ((index + 0.5) / projects.length) * total
+      window.scrollTo({ top, behavior: 'smooth' })
+      return
+    }
+    setActiveIndex(index)
+    setActiveScreenshot(0)
+  }
+
   const currentProject = projects[activeIndex]
   const currentScreenshots = currentProject.screenshots || []
   const hasScreenshots = currentScreenshots.length > 0
@@ -402,26 +467,30 @@ const najehScreenshots = [
   }
 
   return (
-    <section id="projects" ref={sectionRef} className="relative py-32 px-6 overflow-hidden">
+    <section id="projects" ref={sectionRef} className={`relative px-6 overflow-clip ${pinned ? 'py-0' : 'py-32'}`}>
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/30 to-transparent pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto">
+      <div ref={outerRef} style={pinned ? { height: `${projects.length * 80 + 100}vh` } : undefined}>
+      <div className={pinned ? 'relative sticky top-0 flex h-screen flex-col justify-center pt-20' : ''}>
+      <div className="max-w-7xl mx-auto w-full">
         {/* Section header */}
         <div
-          className={`text-center mb-20 transition-all duration-1000 ${
+          className={`text-center ${pinned ? 'mb-5' : 'mb-20'} transition-all duration-1000 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
           <span className="text-primary font-mono text-sm tracking-wider uppercase">
             {language === 'ar' ? 'أعمالي' : 'Portfolio'}
           </span>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mt-4 mb-6">
-            {t('projects.title')}
+          <h2 className={`font-bold ${pinned ? 'mt-1 mb-0 text-3xl lg:text-4xl' : 'mt-4 mb-6 text-4xl sm:text-5xl lg:text-6xl'}`}>
+            <RevealWords text={t('projects.title')} />
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {t('projects.subtitle')}
-          </p>
+          {!pinned && (
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              {t('projects.subtitle')}
+            </p>
+          )}
         </div>
 
         {/* Projects carousel */}
@@ -436,6 +505,7 @@ const najehScreenshots = [
             >
               <PhoneFan
                 key={currentProject.id}
+                className={pinned ? 'max-w-[min(440px,46vh)]' : 'max-w-[440px]'}
                 screenshots={currentScreenshots}
                 icon={currentProject.icon}
                 name={currentProject.title}
@@ -457,10 +527,7 @@ const najehScreenshots = [
                 {projects.map((project, index) => (
                   <button
                     key={project.id}
-                    onClick={() => {
-                      setActiveIndex(index)
-                      setActiveScreenshot(0)
-                    }}
+                    onClick={() => selectProject(index)}
                     className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
                       activeIndex === index
                         ? 'bg-primary text-primary-foreground scale-105'
@@ -492,7 +559,7 @@ const najehScreenshots = [
 
                 {/* Features */}
                 <div className="grid sm:grid-cols-2 gap-3 mb-6">
-                  {currentProject.features.slice(0, 6).map((feature) => (
+                  {currentProject.features.slice(0, pinned ? 4 : 6).map((feature) => (
                     <div key={feature} className="flex items-center gap-3">
                       <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
                       <span className="text-muted-foreground text-sm">{feature}</span>
@@ -533,6 +600,18 @@ const najehScreenshots = [
             </div>
           </div>
         </div>
+      </div>
+
+      {pinned && (
+        <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-3 text-xs font-mono text-muted-foreground" dir="ltr">
+          <span>{String(activeIndex + 1).padStart(2, '0')}</span>
+          <div className="h-1 w-40 overflow-hidden rounded-full bg-border/60">
+            <div ref={barRef} className="h-full w-full origin-left rounded-full bg-primary" style={{ transform: 'scaleX(0)' }} />
+          </div>
+          <span>{String(projects.length).padStart(2, '0')}</span>
+        </div>
+      )}
+      </div>
       </div>
 
       {/* Screenshots Modal */}

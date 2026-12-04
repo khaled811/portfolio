@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle, Globe } from 'lucide-react'
 import { useLanguage } from '@/lib/language-context'
+import { RevealWords } from './reveal-words'
 
 const SCREENS = [
   {
@@ -87,7 +88,7 @@ export function WebShowcase() {
             {isAr ? 'مواقع وأنظمة ويب' : 'Web & Systems'}
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-4">
-            {isAr ? 'ثلاثي — نظام إدارة المشاريع' : 'Thulathi — Project Management System'}
+            <RevealWords text={isAr ? 'ثلاثي — نظام إدارة المشاريع' : 'Thulathi — Project Management System'} />
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             {isAr

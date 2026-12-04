@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { Menu, X, Sun, Moon, Globe } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { useTheme } from "@/lib/theme-context"
+import { ScrollProgress } from "./scroll-progress"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,6 +15,7 @@ import {
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [active, setActive] = useState("")
   const { language, setLanguage, t, dir } = useLanguage()
   const { theme, toggleTheme } = useTheme()
 
@@ -25,6 +27,35 @@ export function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  // Scroll-spy: the section crossing the middle of the viewport is the active one.
+  useEffect(() => {
+    const ids = ["about", "projects", "web", "contact"]
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const mid = window.innerHeight * 0.45
+      let current = ""
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        const r = el.getBoundingClientRect()
+        if (r.top <= mid && r.bottom > mid) current = id
+      }
+      setActive((prev) => (prev === current ? prev : current))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [])
+
   const navLinks = [
     { label: t("nav.about"), href: "#about" },
     { label: t("nav.projects"), href: "#projects" },
@@ -34,6 +65,7 @@ export function Navigation() {
 
   return (
     <>
+      <ScrollProgress />
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled ? "py-4" : "py-6"
@@ -63,9 +95,20 @@ export function Navigation() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                  aria-current={active === link.href.slice(1) ? "true" : undefined}
+                  className={`relative text-sm font-medium transition-colors ${
+                    active === link.href.slice(1)
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
                 >
                   {link.label}
+                  <span
+                    aria-hidden
+                    className={`absolute -bottom-1.5 inset-x-0 mx-auto h-0.5 rounded-full bg-primary transition-all duration-300 ${
+                      active === link.href.slice(1) ? "w-full opacity-100" : "w-0 opacity-0"
+                    }`}
+                  />
                 </a>
               ))}
             </div>
@@ -74,7 +117,7 @@ export function Navigation() {
             <div className="hidden md:flex items-center gap-2">
               {/* Theme toggle */}
               <button
-                onClick={toggleTheme}
+                onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
                 className="p-2.5 rounded-full hover:bg-secondary/50 transition-colors"
                 aria-label="Toggle theme"
               >
@@ -121,7 +164,7 @@ export function Navigation() {
             {/* Mobile controls */}
             <div className="md:hidden flex items-center gap-2">
               <button
-                onClick={toggleTheme}
+                onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
                 className="p-2 rounded-lg hover:bg-secondary/50 transition-colors"
                 aria-label="Toggle theme"
               >
@@ -164,7 +207,9 @@ export function Navigation() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-3 rounded-xl hover:bg-secondary/50 transition-colors font-medium"
+                className={`px-4 py-3 rounded-xl hover:bg-secondary/50 transition-colors font-medium ${
+                  active === link.href.slice(1) ? "bg-secondary/60 text-primary" : ""
+                }`}
               >
                 {link.label}
               </a>
