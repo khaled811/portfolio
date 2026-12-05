@@ -321,18 +321,6 @@
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
 
-@keyframes line-in {
-  from { opacity: 0; transform: translateX(-10px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-.animate-line-in { animation: line-in 0.45s ease-out both; }
-
-@keyframes bar-bounce {
-  0%, 100% { transform: scaleY(0.62); }
-  50% { transform: scaleY(1); }
-}
-.animate-bar-bounce { animation: bar-bounce 1.4s ease-in-out infinite; }
-
 @keyframes step-run {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
