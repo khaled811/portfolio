@@ -8,12 +8,13 @@ import {
   Shield,
   Users,
   TrendingUp,
-  GraduationCap,
-  Briefcase,
 } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { RevealWords } from "./reveal-words"
 import { TiltCard } from "./tilt-card"
+import { ScrollReadText } from "./scroll-read-text"
+import { AboutBento } from "./about-bento"
+import { ValueExplorer, type ValueItem } from "./value-explorer"
 
 export function AboutSection() {
   const [isVisible, setIsVisible] = useState(false)
@@ -75,6 +76,9 @@ export function AboutSection() {
     },
   ]
 
+  const valueIds: ValueItem["id"][] = ["code", "perf", "reliable", "ux"]
+  const valueItems: ValueItem[] = whatIMakes.map((item, i) => ({ ...item, id: valueIds[i] }))
+
   const stats = [
     { value: `${counters.years}+`, label: language === "ar" ? "سنوات خبرة" : "Years Building" },
     { value: `${counters.apps}+`, label: language === "ar" ? "مشاريع منجزة" : "Projects Shipped" },
@@ -100,40 +104,20 @@ export function AboutSection() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mt-4 mb-8 break-words">
             <RevealWords text={t("about.subtitle")} />
           </h2>
-          <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            {t("about.description")}
-          </p>
+          <ScrollReadText
+            text={t("about.description")}
+            className="text-sm sm:text-base md:text-lg text-foreground max-w-3xl mx-auto leading-relaxed"
+          />
         </div>
 
-        {/* Education and Experience */}
-        <div
-          className={`flex flex-col md:flex-row gap-6 mb-16 transition-all duration-1000 delay-100 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          <TiltCard className="flex-1 rounded-2xl"><div className="h-full glass rounded-2xl p-8">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                <GraduationCap className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg mb-1">{t("about.education")}</h3>
-                <p className="text-muted-foreground">Class of 2025</p>
-              </div>
-            </div>
-          </div></TiltCard>
-          <TiltCard className="flex-1 rounded-2xl"><div className="h-full glass rounded-2xl p-8">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                <Briefcase className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg mb-1">{t("about.experienceYears")}</h3>
-                <p className="text-muted-foreground">{language === "ar" ? "بناء تطبيقات ومواقع إنتاجية" : "Building production apps & web systems"}</p>
-              </div>
-            </div>
-          </div></TiltCard>
-        </div>
+        {/* Education, experience and live info */}
+        <AboutBento
+          isAr={language === "ar"}
+          visible={isVisible}
+          education={t("about.education")}
+          experience={t("about.experienceYears")}
+          experienceSub={language === "ar" ? "بناء تطبيقات ومواقع إنتاجية" : "Building production apps & web systems"}
+        />
 
         {/* Quick Stats */}
         <div
@@ -153,26 +137,10 @@ export function AboutSection() {
           ))}
         </div>
 
-        {/* What I Make - Focus on Results */}
-        <div className="mb-20 px-4">
+        {/* What I Make - interactive demos */}
+        <div className="mb-20 px-0 sm:px-4">
           <h3 className="text-xl sm:text-2xl font-semibold text-center mb-8 sm:mb-12">{language === "ar" ? "ما الذي أقدمه" : "What You Get"}</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {whatIMakes.map((item, index) => (
-              <TiltCard key={item.title} className="rounded-2xl"><div
-                key={item.title}
-                className={`group h-full p-6 rounded-2xl glass hover:bg-secondary/30 transition-all duration-500 hover:-translate-y-2 ${
-                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-                }`}
-                style={{ transitionDelay: `${300 + index * 100}ms` }}
-              >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <item.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h4 className="font-semibold text-lg mb-2">{item.title}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-              </div></TiltCard>
-            ))}
-          </div>
+          <ValueExplorer items={valueItems} />
         </div>
 
         {/* Tech Stack - Simple and Clear */}
