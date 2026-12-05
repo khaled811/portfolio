@@ -1,19 +1,11 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import {
-  Code2,
-  Smartphone,
-  Zap,
-  Shield,
-  Users,
-  TrendingUp,
-  GraduationCap,
-  Briefcase,
-} from "lucide-react"
+import { GraduationCap, Briefcase } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { RevealWords } from "./reveal-words"
 import { TiltCard } from "./tilt-card"
+import { DeskScene } from "./desk-scene"
 
 export function AboutSection() {
   const [isVisible, setIsVisible] = useState(false)
@@ -52,29 +44,6 @@ export function AboutSection() {
     return () => observer.disconnect()
   }, [])
 
-  const whatIMakes = [
-    {
-      icon: Code2,
-      title: language === "ar" ? "كود يدوم" : "Code That Lasts",
-      description: language === "ar" ? "معمارية نظيفة تسهل الصيانة والتطوير المستقبلي" : "Clean architecture that's easy to maintain and extend",
-    },
-    {
-      icon: Zap,
-      title: language === "ar" ? "أداء حقيقي" : "Real Performance",
-      description: language === "ar" ? "تطبيقات سريعة وسلسة في الاستخدام اليومي" : "Apps that feel snappy and responsive",
-    },
-    {
-      icon: Shield,
-      title: language === "ar" ? "موثوقية" : "Reliability",
-      description: language === "ar" ? "تطبيقات لا تتعطل، تعمل في كل الظروف" : "Apps that don't crash, work offline when needed",
-    },
-    {
-      icon: Users,
-      title: language === "ar" ? "تجربة واضحة" : "Clear UX",
-      description: language === "ar" ? "واجهات سهلة الاستخدام بدون تعقيدات" : "Interfaces that make sense to real users",
-    },
-  ]
-
   const stats = [
     { value: `${counters.years}+`, label: language === "ar" ? "سنوات خبرة" : "Years Building" },
     { value: `${counters.apps}+`, label: language === "ar" ? "مشاريع منجزة" : "Projects Shipped" },
@@ -105,6 +74,27 @@ export function AboutSection() {
           </p>
         </div>
 
+        {/* Animated desk scene + invitation */}
+        <DeskScene />
+
+        {/* Quick Stats */}
+        <div
+          className={`grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-20 transition-all duration-1000 delay-200 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+          }`}
+        >
+          {stats.map((stat, index) => (
+            <TiltCard key={stat.label} className="rounded-2xl"><div
+              key={stat.label}
+              className="glass rounded-2xl p-4 sm:p-6 text-center hover:scale-105 transition-transform duration-300"
+              style={{ transitionDelay: `${200 + index * 100}ms` }}
+            >
+              <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</div>
+              <div className="text-xs sm:text-sm text-muted-foreground">{stat.label}</div>
+            </div></TiltCard>
+          ))}
+        </div>
+
         {/* Education and Experience */}
         <div
           className={`flex flex-col md:flex-row gap-6 mb-16 transition-all duration-1000 delay-100 ${
@@ -133,46 +123,6 @@ export function AboutSection() {
               </div>
             </div>
           </div></TiltCard>
-        </div>
-
-        {/* Quick Stats */}
-        <div
-          className={`grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-20 transition-all duration-1000 delay-200 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          {stats.map((stat, index) => (
-            <TiltCard key={stat.label} className="rounded-2xl"><div
-              key={stat.label}
-              className="glass rounded-2xl p-4 sm:p-6 text-center hover:scale-105 transition-transform duration-300"
-              style={{ transitionDelay: `${200 + index * 100}ms` }}
-            >
-              <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</div>
-              <div className="text-xs sm:text-sm text-muted-foreground">{stat.label}</div>
-            </div></TiltCard>
-          ))}
-        </div>
-
-        {/* What I Make - Focus on Results */}
-        <div className="mb-20 px-4">
-          <h3 className="text-xl sm:text-2xl font-semibold text-center mb-8 sm:mb-12">{language === "ar" ? "ما الذي أقدمه" : "What You Get"}</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {whatIMakes.map((item, index) => (
-              <TiltCard key={item.title} className="rounded-2xl"><div
-                key={item.title}
-                className={`group h-full p-6 rounded-2xl glass hover:bg-secondary/30 transition-all duration-500 hover:-translate-y-2 ${
-                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-                }`}
-                style={{ transitionDelay: `${300 + index * 100}ms` }}
-              >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <item.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h4 className="font-semibold text-lg mb-2">{item.title}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-              </div></TiltCard>
-            ))}
-          </div>
         </div>
 
         {/* Tech Stack - Simple and Clear */}
