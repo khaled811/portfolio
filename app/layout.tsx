@@ -19,7 +19,7 @@ const cairo = Cairo({
 export const metadata: Metadata = {
   title: "Khaled Issam | Mobile & Web Applications Developer",
   description:
-    "Mobile and web developer building Flutter apps and Laravel / Next.js web systems. خالد عصام - مطور تطبيقات موبايل ومواقع ويب",
+    "Mobile and web developer building apps, web systems and websites. خالد عصام - مطور تطبيقات موبايل ومواقع ويب",
   generator: "v0.app",
   icons: {
     icon: [

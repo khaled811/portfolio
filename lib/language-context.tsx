@@ -47,7 +47,7 @@ const translations = {
     "about.skill.api": "REST APIs",
     "about.skill.git": "Git & CI/CD",
     "about.education": "Twintech University Graduate 2025",
-    "about.experienceYears": "2 Years Flutter Experience",
+    "about.experienceYears": "2 Years of Hands-on Experience",
     
     // Projects
     "projects.title": "Featured Projects",
@@ -130,7 +130,7 @@ const translations = {
     // About
     "about.title": "عني",
     "about.subtitle": "أكثر من مجرد كود، إنه حل المشاكل",
-    "about.description": "مطوّر تطبيقات موبايل ومواقع ويب من اليمن. أعمل بـ Flutter للموبايل وبـ Laravel وNext.js للويب. عملت على مشاريع مختلفة من الفكرة إلى التنفيذ، مع تركيز على تنظيم الكود والاستقرار وسهولة الصيانة.",
+    "about.description": "مطوّر تطبيقات موبايل ومواقع ويب من اليمن. عملت على مشاريع مختلفة من الفكرة إلى التنفيذ، مع تركيز على تنظيم الكود والاستقرار وسهولة الصيانة.",
     "about.experience": "سنوات الخبرة",
     "about.apps": "تطبيقات منشورة",
     "about.downloads": "إجمالي التحميلات",
@@ -143,7 +143,7 @@ const translations = {
     "about.skill.api": "REST APIs",
     "about.skill.git": "Git & CI/CD",
     "about.education": "خريج جامعة تونتك 2025",
-    "about.experienceYears": "سنتين خبرة في Flutter",
+    "about.experienceYears": "سنتان من الخبرة العملية",
     
     // Projects
     "projects.title": "المشاريع المميزة",
