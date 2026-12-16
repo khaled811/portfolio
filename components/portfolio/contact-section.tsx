@@ -128,12 +128,12 @@ export function ContactSection() {
               </div>
 
               <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-5 rounded-2xl glass">
-                <div className="w-10 sm:w-14 h-10 sm:h-14 rounded-2xl bg-green-500/10 flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-5 sm:w-6 h-5 sm:h-6 text-green-500" />
+                <div className="w-10 sm:w-14 h-10 sm:h-14 rounded-2xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <Clock className="w-5 sm:w-6 h-5 sm:h-6 text-primary" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs sm:text-sm text-muted-foreground">{t("contact.info.availability")}</p>
-                  <p className="font-semibold text-sm sm:text-base text-green-500">{t("contact.info.availabilityValue")}</p>
+                  <p className="font-semibold text-sm sm:text-base text-primary">{t("contact.info.availabilityValue")}</p>
                 </div>
               </div>
             </div>
@@ -143,7 +143,7 @@ export function ContactSection() {
               href={`https://wa.me/${CONTACT_INFO.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-center gap-3 w-full p-4 rounded-2xl bg-green-500 text-white font-medium hover:bg-green-600 transition-all hover:scale-[1.02]"
+              className="group flex items-center justify-center gap-3 w-full p-4 rounded-2xl bg-primary text-primary-foreground font-medium hover:opacity-90 transition-all hover:scale-[1.02]"
             >
               <MessageCircle className="hover-hop w-5 h-5" />
               {language === "ar" ? "تواصل عبر واتساب" : "Chat on WhatsApp"}

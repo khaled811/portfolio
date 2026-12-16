@@ -5,70 +5,70 @@
 
 /* Dark theme (default) */
 :root {
-  --background: oklch(0.13 0.01 260);
-  --foreground: oklch(0.95 0 0);
-  --card: oklch(0.17 0.01 260);
-  --card-foreground: oklch(0.95 0 0);
-  --popover: oklch(0.17 0.01 260);
-  --popover-foreground: oklch(0.95 0 0);
-  --primary: oklch(0.75 0.15 200);
-  --primary-foreground: oklch(0.13 0.01 260);
-  --secondary: oklch(0.22 0.01 260);
-  --secondary-foreground: oklch(0.95 0 0);
-  --muted: oklch(0.22 0.01 260);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.75 0.15 200);
-  --accent-foreground: oklch(0.13 0.01 260);
+  --background: #1E3440;
+  --foreground: #FFF4E8;
+  --card: #27424F;
+  --card-foreground: #FFF4E8;
+  --popover: #27424F;
+  --popover-foreground: #FFF4E8;
+  --primary: #F6C79C;
+  --primary-foreground: #1E3440;
+  --secondary: #31515F;
+  --secondary-foreground: #FFF4E8;
+  --muted: #31515F;
+  --muted-foreground: #B4CBD4;
+  --accent: #F6C79C;
+  --accent-foreground: #1E3440;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.95 0 0);
-  --border: oklch(0.28 0.01 260);
-  --input: oklch(0.22 0.01 260);
-  --ring: oklch(0.75 0.15 200);
-  --chart-1: oklch(0.75 0.15 200);
-  --chart-2: oklch(0.65 0.18 280);
-  --chart-3: oklch(0.70 0.15 160);
-  --chart-4: oklch(0.80 0.12 80);
-  --chart-5: oklch(0.70 0.20 340);
+  --border: #41616F;
+  --input: #31515F;
+  --ring: #F6C79C;
+  --chart-1: #F6C79C;
+  --chart-2: #8DBCCB;
+  --chart-3: #B7C77A;
+  --chart-4: #E39A63;
+  --chart-5: #5E93A6;
   --radius: 0.75rem;
-  --sidebar: oklch(0.15 0.01 260);
-  --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.75 0.15 200);
-  --sidebar-primary-foreground: oklch(0.13 0.01 260);
-  --sidebar-accent: oklch(0.22 0.01 260);
-  --sidebar-accent-foreground: oklch(0.95 0 0);
-  --sidebar-border: oklch(0.28 0.01 260);
-  --sidebar-ring: oklch(0.75 0.15 200);
+  --sidebar: #27424F;
+  --sidebar-foreground: #FFF4E8;
+  --sidebar-primary: #F6C79C;
+  --sidebar-primary-foreground: #1E3440;
+  --sidebar-accent: #31515F;
+  --sidebar-accent-foreground: #FFF4E8;
+  --sidebar-border: #41616F;
+  --sidebar-ring: #F6C79C;
 }
 
 /* Light theme */
 .light {
-  --background: oklch(0.98 0.005 260);
-  --foreground: oklch(0.15 0.01 260);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.01 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.01 260);
-  --primary: oklch(0.55 0.18 200);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.94 0.01 260);
-  --secondary-foreground: oklch(0.25 0.01 260);
-  --muted: oklch(0.94 0.01 260);
-  --muted-foreground: oklch(0.45 0.01 260);
-  --accent: oklch(0.55 0.18 200);
-  --accent-foreground: oklch(1 0 0);
+  --background: #FFF8F1;
+  --foreground: #2F4550;
+  --card: #FFFFFF;
+  --card-foreground: #2F4550;
+  --popover: #FFFFFF;
+  --popover-foreground: #2F4550;
+  --primary: #3F7A90;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FCE9D8;
+  --secondary-foreground: #2F4550;
+  --muted: #FCE9D8;
+  --muted-foreground: #5C717A;
+  --accent: #3F7A90;
+  --accent-foreground: #FFFFFF;
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.88 0.01 260);
-  --input: oklch(0.94 0.01 260);
-  --ring: oklch(0.55 0.18 200);
-  --sidebar: oklch(0.96 0.005 260);
-  --sidebar-foreground: oklch(0.15 0.01 260);
-  --sidebar-primary: oklch(0.55 0.18 200);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.94 0.01 260);
-  --sidebar-accent-foreground: oklch(0.25 0.01 260);
-  --sidebar-border: oklch(0.88 0.01 260);
-  --sidebar-ring: oklch(0.55 0.18 200);
+  --border: #F1DECB;
+  --input: #FCE9D8;
+  --ring: #3F7A90;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #2F4550;
+  --sidebar-primary: #3F7A90;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FCE9D8;
+  --sidebar-accent-foreground: #2F4550;
+  --sidebar-border: #F1DECB;
+  --sidebar-ring: #3F7A90;
 }
 
 @theme inline {
@@ -142,8 +142,8 @@
 }
 
 @keyframes glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(100, 200, 255, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(100, 200, 255, 0.6); }
+  0%, 100% { box-shadow: 0 0 20px rgba(94, 147, 166, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(94, 147, 166, 0.6); }
 }
 
 @keyframes gradient-shift {
@@ -358,3 +358,7 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-bob, .animate-plane-dip, .animate-plane-away, .group:hover .hover-ring, .group:hover .hover-hop { animation: none; }
 }
+
+/* Arch garden behind the hero */
+:root { --arch-blue: #2F5261; --arch-blue-deep: #3E6576; --arch-cream: #3C5661; --arch-peach: #8C6B58; --arch-leaf: #7F9158; }
+.light { --arch-blue: #BFDBE5; --arch-blue-deep: #82B1C2; --arch-cream: #FDEBDA; --arch-peach: #F4C49B; --arch-leaf: #7A8B45; }

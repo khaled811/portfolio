@@ -270,8 +270,8 @@ const najehScreenshots = [
         ? 'تطبيق للعملاء لطلب خدمات التصميم والتنفيذ ومتابعة مشاريعهم من الفكرة إلى التسليم: توقيع العقود، وجدولة الدفعات ورفع الإيصالات، وصور تقدّم العمل، وإشعارات فورية. مرتبط بلوحة تحكم وAPI مبنيين بـ Laravel، بواجهة عربية كاملة.'
         : 'A client app to request design & build services and follow projects from idea to handover: contract signing, payment schedules and receipt uploads, progress photos and instant notifications. Connected to a Laravel dashboard and API, with a full Arabic RTL interface.',
       tags: ['Flutter', 'REST API', 'Laravel', 'Arabic RTL'],
-      color: 'from-teal-500 to-cyan-700',
-      bgColor: 'bg-gradient-to-br from-teal-50 to-cyan-100',
+      color: 'from-[#5E93A6] to-[#3F7A90]',
+      bgColor: 'bg-gradient-to-br from-[#FFF1E2] to-[#D3E6EE]',
       icon: '/images/thulathi-icon.webp',
       offline: false,
       features: isAr
@@ -288,8 +288,8 @@ const najehScreenshots = [
         ? 'نظام متكامل لإدارة سلسلة مخابز: لوحة للمدير، وتطبيقات للكاشير والمعرض وكابتن التوزيع والعجّان، في تطبيق واحد بصلاحيات لكل دور. يغطي المبيعات والديون، والمخزون والموردين، وجدولة فترات الإنتاج، والتصفية اليومية، مع تصدير كشوفات PDF وExcel وطباعة إيصالات حرارية.'
         : 'An all-in-one system for running a bakery chain: a manager dashboard plus cashier, showroom, delivery-captain and baker roles in a single role-based app. Covers sales and debts, inventory and suppliers, production scheduling and daily settlement, with PDF/Excel statements and thermal receipt printing.',
       tags: ['Flutter', 'Firebase', 'Riverpod', 'PDF & Excel'],
-      color: 'from-emerald-700 to-green-900',
-      bgColor: 'bg-gradient-to-br from-orange-50 to-emerald-100',
+      color: 'from-[#5E93A6] to-[#3F7A90]',
+      bgColor: 'bg-gradient-to-br from-[#FFF1E2] to-[#D3E6EE]',
       icon: '/images/aryaf-icon.webp',
       offline: false,
       features: isAr
@@ -304,8 +304,8 @@ const najehScreenshots = [
       subtitle: language === 'ar' ? 'تطبيق متابعة المبيعات' : 'Sales Tracking App',
       description: t('projects.najeh.description'),
       tags: ['Flutter', 'Clean Architecture', 'Hive', 'Riverpod'],
-      color: 'from-red-500 to-red-700',
-      bgColor: 'bg-gradient-to-br from-red-50 to-red-100',
+      color: 'from-[#5E93A6] to-[#3F7A90]',
+      bgColor: 'bg-gradient-to-br from-[#FFF1E2] to-[#D3E6EE]',
       icon: '/images/najeh-icon.webp',
       offline: true,
       features: [
@@ -326,8 +326,8 @@ const najehScreenshots = [
       subtitle: language === 'ar' ? 'تمارين تنفس للأطفال' : 'Kids Mental Wellness & Mindfulness',
       description: t('projects.ayama.description'),
       tags: ['Flutter', 'Video Player', 'Offline Storage'],
-      color: 'from-blue-400 to-blue-600',
-      bgColor: 'bg-gradient-to-br from-blue-50 to-cyan-100',
+      color: 'from-[#5E93A6] to-[#3F7A90]',
+      bgColor: 'bg-gradient-to-br from-[#FFF1E2] to-[#D3E6EE]',
       icon: '/images/ayama-icon.webp',
       offline: true,
       features: [
@@ -347,8 +347,8 @@ const najehScreenshots = [
       subtitle: language === 'ar' ? 'منصة إدارة الطلبات الجامعية' : 'University Request Management',
       description: t('projects.docstrac.description'),
       tags: ['Flutter', 'Firebase', 'REST API', 'Real-time'],
-      color: 'from-purple-500 to-purple-700',
-      bgColor: 'bg-gradient-to-br from-purple-50 to-purple-100',
+      color: 'from-[#5E93A6] to-[#3F7A90]',
+      bgColor: 'bg-gradient-to-br from-[#FFF1E2] to-[#D3E6EE]',
       icon: '/images/docstrac-icon.webp',
       offline: false,
       features: [
@@ -546,7 +546,7 @@ const najehScreenshots = [
                     {currentProject.titleDisplay}
                   </h3>
                   {currentProject.offline && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-500/10 text-green-500 rounded-full text-xs font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium">
                       <WifiOff className="w-3 h-3" />
                       {t('projects.offline')}
                     </span>
