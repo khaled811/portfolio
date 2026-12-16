@@ -1,14 +1,8 @@
 "use client"
 
-import dynamic from "next/dynamic"
 import { useState } from "react"
 import { CONTACT_INFO, useLanguage } from "@/lib/language-context"
-
-// The Rive runtime only loads in the browser, in its own chunk.
-const DeskRive = dynamic(() => import("./desk-rive"), {
-  ssr: false,
-  loading: () => <div className="aspect-[680/224] w-full" />,
-})
+import { DeskArt } from "./desk-art"
 
 /** Developer's desk in front of Sana'a-style towers, with an invitation to talk. */
 export function DeskScene() {
@@ -23,7 +17,7 @@ export function DeskScene() {
 
   return (
     <div className="mb-16">
-      <DeskRive
+      <DeskArt
         waveSignal={waves}
         label={isAr ? "مشهد تفاعلي لمكتب مطوّر أمام أبراج يمنية، يتبدل بين النهار والليل مع وضع الموقع" : "Interactive developer desk in front of Yemeni towers. It follows the site's light or dark mode"}
       />

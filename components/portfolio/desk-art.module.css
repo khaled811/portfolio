@@ -1,0 +1,47 @@
+/* The desk scene's motion. Everything pauses while the scene is off-screen. */
+.scene { display: block; width: 100%; height: auto; }
+.scene[data-running="false"] * { animation-play-state: paused !important; }
+
+.night { opacity: 0; transition: opacity 1.4s ease 0.4s; }
+.dayOnly { opacity: 1; transition: opacity 1.2s ease; }
+.clouds { opacity: 1; transition: opacity 1.4s ease; }
+.sun, .moon { transition: transform 1.8s ease, opacity 1.2s ease; }
+.moon { opacity: 0; transform: translate(-60px, 76px); }
+.isNight .night { opacity: 1; }
+.isNight .dayOnly { opacity: 0; }
+.isNight .clouds { opacity: 0.1; }
+.isNight .sun { opacity: 0; transform: translate(220px, 110px); }
+.isNight .moon { opacity: 1; transform: translate(0, 0); }
+
+.drift { animation: drift 16s ease-in-out infinite alternate; }
+.steam { animation: steam 2s ease-in infinite; }
+.steamLate { animation: steam 2s ease-in 1s infinite; }
+.typeLeft { animation: type 4s linear infinite; }
+.typeRight { animation: type 4s linear 0.25s infinite; }
+.blink { opacity: 0; animation: blink 4s steps(1) infinite; }
+
+/* Head and eyes ease towards the pointer. */
+.follow { transition: transform 0.15s ease-out; }
+
+.typingArm { opacity: 1; }
+.waveArm { opacity: 0; transform-origin: 515px 156px; }
+.isWaving .typingArm { opacity: 0; }
+.isWaving .waveArm { opacity: 1; animation: wave 1.6s ease-in-out; }
+
+.leaf { transform-box: fill-box; transform-origin: 50% 100%; }
+.leafLeft { transform: rotate(-22deg); }
+.leafRight { transform: rotate(18deg); }
+.plant:hover .leafLeft { animation: swayLeft 0.9s ease-in-out; }
+.plant:hover .leafRight { animation: swayRight 0.9s ease-in-out; }
+
+@keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(4px); } 50% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes type { 0%, 8%, 16%, 24%, 100% { transform: translateY(0); } 4%, 12%, 20% { transform: translateY(-3px); } }
+@keyframes blink { 0% { opacity: 0; } 92% { opacity: 1; } 95% { opacity: 0; } }
+@keyframes wave { 0%, 33%, 66%, 100% { transform: rotate(0); } 16%, 50%, 83% { transform: rotate(11deg); } 25%, 58%, 91% { transform: rotate(-11deg); } }
+@keyframes swayLeft { 25% { transform: rotate(-38deg); } 60% { transform: rotate(-12deg); } }
+@keyframes swayRight { 25% { transform: rotate(4deg); } 60% { transform: rotate(30deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation: none !important; transition: none !important; }
+}
