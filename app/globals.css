@@ -299,13 +299,6 @@
 }
 .animate-marquee { animation: marquee 38s linear infinite; }
 
-@keyframes confetti-burst {
-  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
-  70% { opacity: 1; }
-  100% { transform: translate(var(--cx), var(--cy)) rotate(var(--cr)) scale(0.6); opacity: 0; }
-}
-.animate-confetti { animation: confetti-burst 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
 @keyframes fan-in {
   from { transform: translateY(36px) scale(0.94); opacity: 0; }
   to { transform: translateY(0) scale(1); opacity: 1; }
@@ -326,3 +319,42 @@
   to { transform: scaleX(1); }
 }
 .animate-step-run { animation: step-run 5.4s linear both; }
+
+/* Skill chips floating while scattered */
+@keyframes bob {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(3px); }
+}
+.animate-bob { animation: bob 4.5s ease-in-out infinite; }
+
+/* Contact paper plane */
+@keyframes plane-dip {
+  40% { transform: translateY(4px) rotate(9deg); }
+  70% { transform: translateY(-2px) rotate(-5deg); }
+}
+.animate-plane-dip { animation: plane-dip 0.35s ease-out; }
+
+@keyframes plane-away {
+  0% { transform: translate(-130px, 34px) rotate(8deg); opacity: 0; }
+  20% { opacity: 1; }
+  45% { transform: translate(0, -6px) rotate(-10deg); }
+  100% { transform: translate(190px, -90px) rotate(-24deg) scale(0.5); opacity: 0; }
+}
+.animate-plane-away { animation: plane-away 1.6s cubic-bezier(0.45, 0, 0.55, 1) both; }
+
+/* Contact icons */
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  20%, 60% { transform: rotate(-16deg); }
+  40%, 80% { transform: rotate(16deg); }
+}
+@keyframes hop {
+  40% { transform: translateY(-5px) scale(1.12); }
+  70% { transform: translateY(1px); }
+}
+.group:hover .hover-ring { animation: ring 0.7s ease-in-out; }
+.group:hover .hover-hop { animation: hop 0.6s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob, .animate-plane-dip, .animate-plane-away, .group:hover .hover-ring, .group:hover .hover-hop { animation: none; }
+}

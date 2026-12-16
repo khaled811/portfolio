@@ -1,10 +1,11 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Menu, X, Sun, Moon, Globe } from "lucide-react"
+import { Menu, X, Globe } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { useTheme } from "@/lib/theme-context"
 import { ScrollProgress } from "./scroll-progress"
+import { ThemeIcon } from "./theme-icon"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -118,24 +119,20 @@ export function Navigation() {
               {/* Theme toggle */}
               <button
                 onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
-                className="p-2.5 rounded-full hover:bg-secondary/50 transition-colors"
+                className="group p-2.5 rounded-full hover:bg-secondary/50 transition-colors"
                 aria-label="Toggle theme"
               >
-                {theme === "dark" ? (
-                  <Sun className="w-5 h-5" />
-                ) : (
-                  <Moon className="w-5 h-5" />
-                )}
+                <ThemeIcon dark={theme === "dark"} />
               </button>
 
               {/* Language dropdown */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
-                    className="p-2.5 rounded-full hover:bg-secondary/50 transition-colors"
+                    className="group p-2.5 rounded-full hover:bg-secondary/50 transition-colors"
                     aria-label="Change language"
                   >
-                    <Globe className="w-5 h-5" />
+                    <Globe className="w-5 h-5 transition-transform duration-700 group-hover:rotate-180 group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align={dir === "rtl" ? "start" : "end"}>
@@ -168,11 +165,7 @@ export function Navigation() {
                 className="p-2 rounded-lg hover:bg-secondary/50 transition-colors"
                 aria-label="Toggle theme"
               >
-                {theme === "dark" ? (
-                  <Sun className="w-5 h-5" />
-                ) : (
-                  <Moon className="w-5 h-5" />
-                )}
+                <ThemeIcon dark={theme === "dark"} />
               </button>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

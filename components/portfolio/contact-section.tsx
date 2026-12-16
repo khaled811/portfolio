@@ -2,17 +2,17 @@
 
 import React from "react"
 import { useEffect, useRef, useState } from "react"
-import { Mail, MapPin, Send, ArrowUpRight, Clock, CheckCircle, Phone, MessageCircle } from "lucide-react"
+import { Mail, MapPin, Send, ArrowUpRight, Clock, Phone, MessageCircle, Github, Linkedin } from "lucide-react"
 import { useLanguage, CONTACT_INFO } from "@/lib/language-context"
 import { RevealWords } from "./reveal-words"
-import { Confetti } from "./confetti"
+import { FlightPath, PaperPlane } from "./paper-plane"
 
 export function ContactSection() {
   const [isVisible, setIsVisible] = useState(false)
   const [formState, setFormState] = useState({ name: "", email: "", message: "" })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
-  const [burst, setBurst] = useState(0)
+  const [keystrokes, setKeystrokes] = useState(0)
   const sectionRef = useRef<HTMLDivElement>(null)
   const { t, language } = useLanguage()
 
@@ -33,6 +33,12 @@ export function ContactSection() {
     return () => observer.disconnect()
   }, [])
 
+  // How far the plane has flown: name and email are a quarter each, the message the rest.
+  const progress =
+    (formState.name.trim() ? 0.25 : 0) +
+    (/\S+@\S+\.\S+/.test(formState.email) ? 0.25 : 0) +
+    Math.min(formState.message.trim().length / 60, 1) * 0.5
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
@@ -41,15 +47,15 @@ export function ContactSection() {
     window.open(`https://wa.me/${CONTACT_INFO.whatsapp}?text=${message}`, "_blank")
     setIsSubmitting(false)
     setIsSubmitted(true)
-    setBurst((b) => b + 1)
+    setKeystrokes(0)
     setFormState({ name: "", email: "", message: "" })
     setTimeout(() => setIsSubmitted(false), 3000)
   }
 
   const socialLinks = [
-    { name: "GitHub", href: "https://github.com/khaled811" },
-    { name: "LinkedIn", href: "https://www.linkedin.com/in/khaled-essam-09230a298" },
-    { name: "WhatsApp", href: `https://wa.me/${CONTACT_INFO.whatsapp}` },
+    { name: "GitHub", icon: Github, href: "https://github.com/khaled811" },
+    { name: "LinkedIn", icon: Linkedin, href: "https://www.linkedin.com/in/khaled-essam-09230a298" },
+    { name: "WhatsApp", icon: MessageCircle, href: `https://wa.me/${CONTACT_INFO.whatsapp}` },
   ]
 
   return (
@@ -90,7 +96,7 @@ export function ContactSection() {
                 className="flex items-center gap-3 sm:gap-4 p-3 sm:p-5 rounded-2xl glass hover:bg-secondary/30 transition-all duration-300 group hover:scale-[1.02] active:scale-95"
               >
                 <div className="w-10 sm:w-14 h-10 sm:h-14 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
-                  <Mail className="w-5 sm:w-6 h-5 sm:h-6 text-primary" />
+                  <Mail className="hover-hop w-5 sm:w-6 h-5 sm:h-6 text-primary" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs sm:text-sm text-muted-foreground">{t("contact.info.email")}</p>
@@ -103,7 +109,7 @@ export function ContactSection() {
                 className="flex items-center gap-3 sm:gap-4 p-3 sm:p-5 rounded-2xl glass hover:bg-secondary/30 transition-all duration-300 group hover:scale-[1.02] active:scale-95"
               >
                 <div className="w-10 sm:w-14 h-10 sm:h-14 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
-                  <Phone className="w-5 sm:w-6 h-5 sm:h-6 text-primary" />
+                  <Phone className="hover-ring w-5 sm:w-6 h-5 sm:h-6 text-primary" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs sm:text-sm text-muted-foreground">{t("contact.info.phone")}</p>
@@ -137,9 +143,9 @@ export function ContactSection() {
               href={`https://wa.me/${CONTACT_INFO.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-3 w-full p-4 rounded-2xl bg-green-500 text-white font-medium hover:bg-green-600 transition-all hover:scale-[1.02]"
+              className="group flex items-center justify-center gap-3 w-full p-4 rounded-2xl bg-green-500 text-white font-medium hover:bg-green-600 transition-all hover:scale-[1.02]"
             >
-              <MessageCircle className="w-5 h-5" />
+              <MessageCircle className="hover-hop w-5 h-5" />
               {language === "ar" ? "تواصل عبر واتساب" : "Chat on WhatsApp"}
             </a>
 
@@ -155,8 +161,9 @@ export function ContactSection() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full glass hover:bg-secondary/30 transition-all duration-300 text-sm hover:scale-105"
+                    className="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full glass hover:bg-secondary/30 transition-all duration-300 text-sm hover:scale-105"
                   >
+                    <link.icon className="hover-hop w-4 h-4 text-primary" />
                     {link.name}
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
@@ -168,15 +175,15 @@ export function ContactSection() {
           {/* Contact form */}
           <form
             onSubmit={handleSubmit}
+            onInput={() => setKeystrokes((k) => k + 1)}
             className={`lg:col-span-3 p-8 rounded-3xl glass transition-all duration-1000 delay-200 ${
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
             }`}
           >
             {isSubmitted ? (
               <div className="h-full flex flex-col items-center justify-center py-12 text-center">
-                <div className="relative w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mb-4">
-                  <CheckCircle className="w-8 h-8 text-green-500" />
-                  <Confetti burst={burst} />
+                <div className={`mb-4 flex h-20 items-center justify-center ${language === "ar" ? "-scale-x-100" : ""}`}>
+                  <PaperPlane className="animate-plane-away h-14 w-16" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">
                   {language === "ar" ? "تم فتح واتساب!" : "WhatsApp Opened!"}
@@ -201,7 +208,7 @@ export function ContactSection() {
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       className="w-full px-4 py-3.5 rounded-xl bg-secondary/50 border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
-                      placeholder={language === "ar" ? "أسمك" : "ِname"}
+                      placeholder={language === "ar" ? "اسمك" : "Name"}
                     />
                   </div>
                   <div>
@@ -237,6 +244,7 @@ export function ContactSection() {
                     }
                   />
                 </div>
+                <FlightPath progress={progress} keystrokes={keystrokes} rtl={language === "ar"} />
                 <div className="relative w-full sm:w-auto">
                   <button
                   type="submit"
