@@ -6,6 +6,7 @@ import { AboutSection } from "@/components/portfolio/about-section"
 import { TechMarquee } from "@/components/portfolio/tech-marquee"
 import dynamic from "next/dynamic"
 import { Footer } from "@/components/portfolio/footer"
+import { Buddy } from "@/components/portfolio/buddy"
 
 // Below-the-fold sections are split into separate chunks to keep first load light
 const ProjectsSection = dynamic(() =>
@@ -29,6 +30,7 @@ export default function PortfolioPage() {
       <WebShowcase />
       <ContactSection />
       <Footer />
+      <Buddy />
     </main>
   )
 }

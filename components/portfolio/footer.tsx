@@ -1,6 +1,7 @@
 "use client"
 
 import { Github, Linkedin, Twitter, Dribbble, Heart } from "lucide-react"
+import Image from "next/image"
 import { useLanguage } from "@/lib/language-context"
 
 export function Footer() {
@@ -12,11 +13,13 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo and copyright */}
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-chart-2 flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">
-                {language === "ar" ? "م" : "D"}
-              </span>
-            </div>
+            <Image
+                src="/avatar-head.png"
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 rounded-full bg-secondary ring-2 ring-primary/30"
+              />
             <div>
               <p className="font-semibold">{language === "ar" ? "خالد عصام" : "Khaled Issam"}</p>
               <p className="text-sm text-muted-foreground">

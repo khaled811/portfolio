@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { useLanguage } from "@/lib/language-context"
 import { usePrefersReducedMotion } from "@/lib/motion"
 import { useTheme } from "@/lib/theme-context"
-import * as art from "./desk-character"
 import css from "./desk-art.module.css"
+import { Developer, FACE } from "./developer"
 
 const WAVE_MS = 1600
 const STARS: [number, number, number][] = [
@@ -13,20 +13,15 @@ const STARS: [number, number, number][] = [
   [89, 99, 1.5], [186, 56, 2], [283, 109, 1], [380, 66, 1.5], [477, 23, 2], [574, 76, 1],
 ]
 
-/** A fragment of the character's artwork (static strings from desk-character.ts). */
-const Part = ({ svg, className }: { svg: string; className?: string }) => (
-  <g className={className} dangerouslySetInnerHTML={{ __html: svg }} />
-)
-
 /**
  * The desk scene, drawn straight on the page background in the 680x224 space.
  * Its day/night follows the site theme, its lamp is a theme switch,
- * and the developer watches the pointer and waves.
+ * and the developer types, waves and follows the pointer.
  */
 export function DeskArt({ label, waveSignal }: { label: string; waveSignal: number }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const headRef = useRef<SVGGElement>(null)
-  const eyesRef = useRef<SVGGElement>(null)
+  const irisRefs = useRef<(SVGGElement | null)[]>([])
   const waveTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const [visible, setVisible] = useState(false)
   const [waving, setWaving] = useState(false)
@@ -60,7 +55,7 @@ export function DeskArt({ label, waveSignal }: { label: string; waveSignal: numb
     if (visible && !reduced) wave()
   }, [visible, reduced, waveSignal, wave])
 
-  // The head and eyes follow the pointer anywhere on the page.
+  // Eyes and head turn towards the pointer anywhere on the page.
   useEffect(() => {
     const box = boxRef.current
     if (!box || !visible || reduced) return
@@ -69,12 +64,11 @@ export function DeskArt({ label, waveSignal }: { label: string; waveSignal: numb
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         const r = box.getBoundingClientRect()
-        // -1..1 from the character's face, at (485, 98) in the drawing.
-        const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width * (485 / 680))) / 320))
-        const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * (98 / 224))) / 240))
-        if (headRef.current) headRef.current.style.transform = `translate(${dx * 4}px, ${dy * 3}px)`
-        // Inside the head group, so this is only the extra the eyes move.
-        if (eyesRef.current) eyesRef.current.style.transform = `translate(${dx * 2}px, ${dy * 1.5}px)`
+        // -1..1 from the middle of the character's face.
+        const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width * (FACE.x / 680))) / 320))
+        const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * (FACE.y / 224))) / 240))
+        if (headRef.current) headRef.current.style.transform = `translate(${dx * 6}px, ${dy * 4}px) rotate(${dx * 2}deg)`
+        for (const iris of irisRefs.current) if (iris) iris.style.transform = `translate(${dx * 11}px, ${dy * 4}px)`
       })
     }
     window.addEventListener("pointermove", onMove, { passive: true })
@@ -99,12 +93,6 @@ export function DeskArt({ label, waveSignal }: { label: string; waveSignal: numb
         className={`${css.scene} ${night ? css.isNight : ""} ${waving ? css.isWaving : ""}`}
       >
         <defs>
-          <linearGradient id="deskLine" x1="0" x2="1">
-            <stop offset="0" stopColor="var(--primary)" stopOpacity="0" />
-            <stop offset="0.25" stopColor="var(--primary)" />
-            <stop offset="0.8" stopColor="var(--primary)" />
-            <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
-          </linearGradient>
         </defs>
 
         {/* sky */}
@@ -134,22 +122,7 @@ export function DeskArt({ label, waveSignal }: { label: string; waveSignal: numb
         <path d="M343 208V168L362 146" fill="none" stroke="#444441" strokeWidth="3.2" />
         <path d="M352 140H376L371 154H357Z" fill="#5F5E5A" />
 
-        {/* developer */}
-        <Part svg={art.body} />
-        <Part svg={art.arm} className={css.typingArm} />
-        <g ref={headRef} className={css.follow}>
-          <Part svg={art.head} />
-          <g ref={eyesRef} className={css.follow}>
-            <Part svg={art.eyes} />
-          </g>
-          <Part svg={art.lids} className={css.blink} />
-        </g>
-        <Part svg={art.laptop} />
-        <Part svg={art.handL} className={css.typeLeft} />
-        <g className={css.typingArm}>
-          <Part svg={art.handR} className={css.typeRight} />
-        </g>
-        <Part svg={art.wave} className={css.waveArm} />
+        <Developer headRef={headRef} irisRefs={irisRefs} />
 
         {/* phone */}
         <rect x="590" y="172" width="26" height="42" rx="5" fill="#2C2C2A" />

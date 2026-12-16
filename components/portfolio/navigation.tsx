@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Menu, X, Globe } from "lucide-react"
+import Image from "next/image"
 import { useLanguage } from "@/lib/language-context"
 import { useTheme } from "@/lib/theme-context"
 import { ScrollProgress } from "./scroll-progress"
@@ -84,11 +85,13 @@ export function Navigation() {
           >
             {/* Logo */}
             <a href="#" className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-chart-2 flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">
-                  {language === "ar" ? "خ" : "K"}
-                </span>
-              </div>
+              <Image
+                src="/avatar-head.png"
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 rounded-full bg-secondary ring-2 ring-primary/30"
+              />
               <span className="font-semibold text-lg hidden sm:block">
                 {language === "ar" ? "خالد عصام" : "khaled Issam"}
               </span>

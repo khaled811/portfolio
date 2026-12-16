@@ -1,0 +1,17 @@
+.body { animation: hover 2.4s ease-in-out infinite; }
+.eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+.antenna { animation: glow 1.6s ease-in-out infinite; }
+.walking .legLeft { animation: step 0.36s linear infinite; }
+.walking .legRight { animation: step 0.36s linear 0.18s infinite; }
+.arm { transform-origin: 46px 40px; }
+.pointing .arm { animation: point 1s ease-in-out infinite; }
+
+@keyframes hover { 50% { transform: translateY(-2px); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes glow { 50% { opacity: 0.35; } }
+@keyframes step { 50% { transform: translateY(-4px); } }
+@keyframes point { 0%, 100% { transform: rotate(-35deg); } 50% { transform: rotate(-60deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .body, .eye, .antenna, .walking .legLeft, .walking .legRight, .pointing .arm { animation: none; }
+}
