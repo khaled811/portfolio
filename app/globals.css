@@ -359,6 +359,25 @@
   .animate-bob, .animate-plane-dip, .animate-plane-away, .group:hover .hover-ring, .group:hover .hover-hop { animation: none; }
 }
 
-/* Arch garden behind the hero */
-:root { --arch-blue: #2F5261; --arch-blue-deep: #3E6576; --arch-cream: #3C5661; --arch-peach: #8C6B58; --arch-leaf: #7F9158; }
-.light { --arch-blue: #BFDBE5; --arch-blue-deep: #82B1C2; --arch-cream: #FDEBDA; --arch-peach: #F4C49B; --arch-leaf: #7A8B45; }
+/* Tech arches behind the hero */
+:root { --arch-blue: #2F5261; --arch-blue-deep: #3E6576; --arch-cream: #3C5661; --arch-peach: #8C6B58; --arch-leaf: #9DB06B; --arch-accent: #E39A63; --arch-panel: #1F3540; }
+.light { --arch-blue: #BFDBE5; --arch-blue-deep: #82B1C2; --arch-cream: #FDEBDA; --arch-peach: #F4C49B; --arch-leaf: #7A8B45; --arch-accent: #E39A63; --arch-panel: #FFFDF9; }
+
+.arch-grow { stroke-dasharray: 1; animation: arch-grow 0.9s ease-out both; }
+.arch-pop { transform-box: fill-box; transform-origin: center; animation: arch-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.arch-sway { animation: bob 5s ease-in-out infinite; }
+.arch-type { transform-box: fill-box; transform-origin: left; animation: arch-type 8s ease-out infinite both; }
+.arch-card { animation: arch-card 7s ease-out infinite both; }
+.arch-step { opacity: 0; animation: arch-step 3.2s ease-in-out infinite; }
+.arch-blink { animation: arch-blink 1.8s steps(1) infinite; }
+.arch-steam { opacity: 0; animation: arch-steam 2.6s ease-in infinite; }
+@keyframes arch-grow { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes arch-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes arch-type { 0% { transform: scaleX(0); } 12%, 90% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes arch-card { 0% { opacity: 0; transform: translateY(10px); } 10%, 90% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; } }
+@keyframes arch-step { 20%, 40% { opacity: 1; } 0%, 65%, 100% { opacity: 0; } }
+@keyframes arch-blink { 50% { opacity: 0.25; } }
+@keyframes arch-steam { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .arch-grow, .arch-pop, .arch-sway, .arch-type, .arch-card, .arch-step, .arch-blink, .arch-steam { animation: none; }
+}

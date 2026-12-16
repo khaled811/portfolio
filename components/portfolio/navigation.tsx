@@ -17,6 +17,10 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [active, setActive] = useState("")
+  // The language menu generates ids, which can differ between server and browser:
+  // create it only once the page is running in the browser.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
   const { language, setLanguage, t, dir } = useLanguage()
   const { theme, toggleTheme } = useTheme()
 
@@ -126,6 +130,7 @@ export function Navigation() {
               </button>
 
               {/* Language dropdown */}
+              {mounted ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
@@ -148,6 +153,14 @@ export function Navigation() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
+              ) : (
+                  <button
+                    className="group p-2.5 rounded-full hover:bg-secondary/50 transition-colors"
+                    aria-label="Change language"
+                  >
+                    <Globe className="w-5 h-5 transition-transform duration-700 group-hover:rotate-180 group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
+                  </button>
+              )}
 
               {/* CTA button */}
               <a

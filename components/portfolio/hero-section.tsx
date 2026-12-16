@@ -5,7 +5,7 @@ import { ArrowDown, Github, Linkedin } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import Image from "next/image"
 import { RotatingWords } from "./rotating-words"
-import { ArchGarden } from "./arch-garden"
+import { TechArches } from "./tech-arches"
 
 export function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -57,7 +57,7 @@ export function HeroSection() {
       className="relative min-h-screen flex items-center justify-center overflow-hidden noise"
       style={{ "--mx": "50%", "--my": "38%" } as React.CSSProperties}
     >
-      <ArchGarden />
+      <TechArches />
 
       {/* Dot grid + pointer spotlight (cheap gradients, no blur) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
